@@ -16,6 +16,7 @@ const StatsScreen: React.FC = () => {
   const [selectedLevel, setSelectedLevel] = useState(progress.difficultyLevel);
   const [weekRange, setWeekRange] = useState<'1-2' | '3-4'>('3-4');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [animateBars, setAnimateBars] = useState(false);
   const [profileImage, setProfileImage] = useState<string>(
     localStorage.getItem('profileImage') || 'https://images.unsplash.com/photo-1610854847337-ad87c496d4c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhdGhsZXRlJTIwcG9ydHJhaXQlMjBmYWNlfGVufDF8fHx8MTc2NjA5ODkxOXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral'
   );
@@ -40,6 +41,13 @@ const StatsScreen: React.FC = () => {
       window.removeEventListener('profileImageUpdated', updateProfileImage);
     };
   }, []);
+
+  // Trigger bar animation on mount and when weekRange changes
+  useEffect(() => {
+    setAnimateBars(false);
+    const timer = setTimeout(() => setAnimateBars(true), 50);
+    return () => clearTimeout(timer);
+  }, [weekRange]);
   
   const handleLevelChange = (level: 'entry' | 'intermediate' | 'expert') => {
     setSelectedLevel(level);
@@ -186,8 +194,11 @@ const StatsScreen: React.FC = () => {
                     {/* Yellow progress bar - grows with workout progression */}
                     {isCompleted && (
                       <div 
-                        className="absolute bottom-0 w-[60%] bg-[#FAFF04] rounded-full transition-all duration-700 ease-out"
-                        style={{ height: `${yellowHeight}%` }}
+                        className="absolute bottom-0 w-[60%] bg-[#FAFF04] rounded-full transition-all duration-500 ease-out"
+                        style={{ 
+                          height: animateBars ? `${yellowHeight}%` : '0%',
+                          transitionDelay: `${i * 50}ms`
+                        }}
                       />
                     )}
                   </div>
