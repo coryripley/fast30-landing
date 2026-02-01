@@ -66,7 +66,7 @@ const PrivacyPolicyScreen: React.FC = () => {
       <Card className="p-6 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Your Rights</h2>
         <p className="text-[#A0A0A0] mb-4 leading-relaxed">
-          You have the right to access, update, or delete your personal information at any time. You can do this through your account settings or by contacting us directly at hello@fast30apps.com.
+          You have the right to access, update, or delete your personal information at any time. You can do this through your account settings or by contacting us directly at <a href="mailto:hello@fast30apps.com" className="text-[#FAFF04] hover:underline">hello@fast30apps.com</a>.
         </p>
       </Card>
 
@@ -80,7 +80,7 @@ const PrivacyPolicyScreen: React.FC = () => {
       <Card className="p-6 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Contact Us</h2>
         <p className="text-[#A0A0A0] leading-relaxed">
-          If you have any questions about this Privacy Policy, please contact us at hello@fast30apps.com.
+          If you have any questions about this Privacy Policy, please contact us at <a href="mailto:hello@fast30apps.com" className="text-[#FAFF04] hover:underline">hello@fast30apps.com</a>.
         </p>
       </Card>
 
