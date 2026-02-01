@@ -1,0 +1,188 @@
+/**
+ * Mobile & Native App Styles
+ * 
+ * These styles handle iOS safe areas, notches, and native app considerations.
+ * They work for both PWA and Capacitor apps.
+ */
+
+/* ============================================================================
+   iOS Safe Area Support (iPhone X+ notch and home indicator)
+   ============================================================================ */
+
+/* Safe area padding utility classes */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-left {
+  padding-left: env(safe-area-inset-left);
+}
+
+.safe-right {
+  padding-right: env(safe-area-inset-right);
+}
+
+.safe-area {
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+/* Safe area with additional padding */
+.safe-area-page {
+  padding-top: calc(env(safe-area-inset-top) + 1rem);
+  padding-right: calc(env(safe-area-inset-right) + 1.25rem);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 1.5rem);
+  padding-left: calc(env(safe-area-inset-left) + 1.25rem);
+}
+
+/* For fixed headers that need to respect the notch */
+.safe-header {
+  padding-top: calc(env(safe-area-inset-top) + 3rem);
+}
+
+/* For fixed bottom navigation that needs to respect home indicator */
+.safe-nav-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+}
+
+/* ============================================================================
+   Viewport Height Fix (Mobile Safari)
+   ============================================================================ */
+
+/* Mobile Safari's viewport height includes/excludes URL bar unpredictably */
+/* Use this instead of h-screen for full-height layouts */
+.h-mobile-screen {
+  height: 100vh;
+  height: 100dvh; /* Dynamic viewport height (new CSS spec) */
+}
+
+.min-h-mobile-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ============================================================================
+   Touch & Scroll Optimizations
+   ============================================================================ */
+
+/* Smooth scrolling on iOS */
+.scroll-smooth-ios {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Prevent bounce/overscroll on iOS */
+.no-bounce {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: auto;
+}
+
+/* Prevent pull-to-refresh on mobile */
+body {
+  overscroll-behavior-y: contain;
+}
+
+/* Better tap highlighting on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom tap highlight for buttons */
+button, a, [role="button"] {
+  -webkit-tap-highlight-color: rgba(250, 255, 4, 0.1);
+}
+
+/* ============================================================================
+   Native App Specific
+   ============================================================================ */
+
+/* Status bar overlay protection */
+.status-bar-safe {
+  padding-top: max(env(safe-area-inset-top), 44px);
+}
+
+/* Full screen container that respects all safe areas */
+.native-container {
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+}
+
+/* ============================================================================
+   Performance Optimizations for Mobile
+   ============================================================================ */
+
+/* GPU acceleration for animations */
+.accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Smooth font rendering on mobile */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================================
+   PWA & Standalone Mode
+   ============================================================================ */
+
+/* Hide elements only in standalone mode (PWA installed) */
+@media (display-mode: standalone) {
+  .hide-in-standalone {
+    display: none !important;
+  }
+}
+
+/* Show elements only in standalone mode */
+@media not all and (display-mode: standalone) {
+  .show-in-standalone {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   Landscape Mode Adjustments
+   ============================================================================ */
+
+@media (orientation: landscape) {
+  /* Reduce vertical padding in landscape */
+  .landscape-compact {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* ============================================================================
+   Notch Detection
+   ============================================================================ */
+
+/* Apply styles only on devices with notch */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .has-notch-only {
+    /* Styles that only apply on notched devices */
+  }
+}
+
+/* ============================================================================
+   Tablet Specific
+   ============================================================================ */
+
+@media (min-width: 768px) {
+  /* Center content on tablets */
+  .tablet-center {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
