@@ -47,7 +47,7 @@ const SignUpScreen: React.FC = () => {
   };
   
   return (
-    <div className="min-h-screen flex flex-col px-6 py-12">
+    <div className="min-h-screen flex flex-col px-6 pt-[58px] pb-12">
       <div className="flex-1 flex flex-col justify-center max-w-md mx-auto w-full">
         <div className="mb-12">
           <h1 className="text-[32px] leading-[1.1] mb-3" style={{ fontFamily: "'Monument Extended', sans-serif", fontWeight: 400 }}>
