@@ -4,7 +4,18 @@
 
 FAST30 is a React-based fitness application designed to help users complete 100 pushups in 30 days. The app features a complete workout tracking system with daily progression, achievements, user profiles, and statistics. It's built as a mobile-first web application with full preparation for native iOS deployment via Capacitor.
 
-The app includes onboarding flows, user authentication screens, workout scheduling, active workout tracking with rest timers, progress statistics with charts, and a comprehensive settings/profile system. It's designed with a dark theme using a black background (#0A0A0A) with bright yellow (#FAFF04) accents.
+This is the first app in a planned portfolio of 16 FAST30 apps:
+- **12 Single-Exercise Apps** ($4.99 each): Push-Ups, Sit-Ups, Pull-Ups, Squats, Burpees, Planks, Wall Sit, Toe Touches, Jumping Rope, Flexibility, Steps, Meditation
+- **4 Multi-Exercise Bundles** ($19.99 each): Full Body Fix, The Body 500, The Daily 50, 7min Workout
+
+All apps share the same core engine. Only `app-config.ts`, workout data, and assets change per app.
+
+## Business Model
+
+- App purchase: $4.99 (single-exercise) / $19.99 (multi-exercise bundles)
+- In-App Purchase: $2.99 "Keep Progress Access" (non-consumable, one-time, unlocks permanent journal storage)
+- No subscriptions, no aggressive ads
+- iOS-first, Android later
 
 ## User Preferences
 
@@ -38,6 +49,16 @@ Preferred communication style: Simple, everyday language.
 - Workout programs defined in `/src/app/data/workoutPrograms.ts` with three difficulty levels (entry, intermediate, expert)
 - App configuration centralized in `/src/config/app-config.ts` for easy exercise type swapping
 - Workout progress utilities in `/src/app/utils/workoutProgress.ts` for tracking completion
+
+### Multi-App Storage Architecture
+Storage keys are namespaced to support the 16-app ecosystem:
+- **GLOBAL_KEYS** (prefix: `fast30_global_`): User profile, settings shared across all FAST30 apps
+- **EXERCISE_KEYS** (prefix: `fast30_{exercise}_`): Workout progress, achievements, IAP status per exercise type
+
+Key files to modify per app:
+1. `src/config/app-config.ts` - App identity, exercise type, pricing
+2. `src/app/data/workoutPrograms.ts` - Exercise-specific workout data
+3. `ios/` - Native app assets and App Store configuration
 
 ### Routing Structure
 - Layout component wraps authenticated screens with bottom navigation
