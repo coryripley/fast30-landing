@@ -9,8 +9,8 @@ export const APP_CONFIG = {
   appSlug: 'pushups', // Used for namespacing storage keys
   storageKeyPrefix: 'fast30_pushups', // Prefix for storage keys to prevent conflicts
   enableKeepProgressAccess: false, // Enable/disable Keep Progress Access feature
-  enableDemoOverride: true,
-  demoDayOverride: 21,
+  enableDemoOverride: false, // PRODUCTION: Set to false before deployment
+  demoDayOverride: 21, // Only used when enableDemoOverride is true
   theme: {
     primary: '#FAFF04', // Bright yellow
     background: '#0A0A0A', // Near black
