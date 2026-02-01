@@ -80,7 +80,7 @@ const Layout: React.FC = () => {
                       }`}
                     />
                     <span
-                      className={`text-[8px] pb-[10px] ${
+                      className={`text-[9px] pb-[10px] ${
                         active ? 'text-[#FAFF04]' : 'text-[#A0A0A0]'
                       }`}
                     >
