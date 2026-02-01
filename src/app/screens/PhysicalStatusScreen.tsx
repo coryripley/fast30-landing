@@ -441,7 +441,7 @@ const PhysicalStatusScreen: React.FC = () => {
       <div className="bg-[#2A2A2A] rounded-lg p-4 mb-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-[#A0A0A0]">Latest<br />Measurements</h2>
-          <span className="text-xs text-[#606060]">{latest.date}</span>
+          <span className="text-xs text-[#808080]">{latest.date}</span>
         </div>
         
         {/* Height, Weight, BMI */}
@@ -481,7 +481,7 @@ const PhysicalStatusScreen: React.FC = () => {
       <div className="bg-[#2A2A2A] rounded-lg p-4 mb-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-[#A0A0A0]">Original Measurements</h2>
-          <span className="text-xs text-[#606060]">{original.date}</span>
+          <span className="text-xs text-[#808080]">{original.date}</span>
         </div>
         
         {/* Height, Weight, BMI */}
