@@ -35,14 +35,14 @@ const PrivacyPolicyScreen: React.FC = () => {
       </h1>
 
       {/* Content */}
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Information We Collect</h2>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           FAST30™ collects information that you provide directly to us when you create an account, update your profile, or use our services. This may include your name, email address, physical measurements, fitness goals, and workout progress data.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>How We Use Your Information</h2>
         <p className="text-[#A0A0A0] mb-4 leading-relaxed">
           We use the information we collect to provide, maintain, and improve our services, including to:
@@ -56,28 +56,28 @@ const PrivacyPolicyScreen: React.FC = () => {
         </ul>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Data Storage and Security</h2>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. Your data is stored securely and encrypted both in transit and at rest.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Your Rights</h2>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           You have the right to access, update, or delete your personal information at any time. You can do this through your account settings or by contacting us directly at <a href="mailto:hello@fast30apps.com" className="text-[#FAFF04] hover:underline">hello@fast30apps.com</a>.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Third-Party Services</h2>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           FAST30™ may contain links to third-party websites or services that are not owned or controlled by us. We are not responsible for the privacy practices of these third parties.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Contact Us</h2>
         <p className="text-[#A0A0A0] leading-relaxed">
           If you have any questions about this Privacy Policy, please contact us at <a href="mailto:hello@fast30apps.com" className="text-[#FAFF04] hover:underline">hello@fast30apps.com</a>.

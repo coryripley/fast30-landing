@@ -29,37 +29,37 @@ const LegalDisclaimerScreen: React.FC = () => {
       </h1>
 
       {/* Content */}
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Health and Medical Disclaimer</h2>
         <p className="text-[#A0A0A0] mb-4 leading-relaxed">
           The information provided by FAST30™ ("we," "us," or "our") is for general informational purposes only. All information in the app is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information in the app.
         </p>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           The FAST30™ app and all content are provided for informational and educational purposes only and are not intended as a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Exercise Safety</h2>
         <p className="text-[#A0A0A0] mb-4 leading-relaxed">
           Before starting any new exercise program, including the programs offered through FAST30™, you should consult with your physician or other health care professional to determine if it is right for you.
         </p>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           Do not start this fitness program if your physician or health care provider advises against it. If you experience faintness, dizziness, pain, or shortness of breath at any time while exercising, you should stop immediately.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Assumption of Risk</h2>
         <p className="text-[#A0A0A0] mb-4 leading-relaxed">
           You acknowledge that you are participating in the activities offered by FAST30™ at your own risk. FAST30™ is not responsible for any injuries or damages you may sustain that result from your use of, or inability to use, the content provided.
         </p>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           By using this app, you agree to assume full responsibility for any and all injuries or damages that you may sustain from participating in the exercise programs.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Results Disclaimer</h2>
         <p className="text-[#A0A0A0] leading-relaxed">
           Individual results may vary. The testimonials and examples used are exceptional results and don't apply to the average person. They are not intended to guarantee that anyone will achieve the same or similar results.
@@ -68,7 +68,7 @@ const LegalDisclaimerScreen: React.FC = () => {
 
       {/* Bottom Disclaimer Section */}
       <div className="mt-8 mb-8">
-        <Card className="p-6 mb-4 bg-[#4A4A4A]">
+        <Card className="p-5 mb-4 bg-[#4A4A4A]">
           <p className="text-[#A0A0A0] mb-4 leading-relaxed">
             FAST30™ fitness app programs are for{' '}
             <span className="font-bold text-white">informational and motivational purposes only.</span>

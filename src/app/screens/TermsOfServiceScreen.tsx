@@ -29,14 +29,14 @@ const TermsOfServiceScreen: React.FC = () => {
       </h1>
 
       {/* Content */}
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Acceptance of Terms</h2>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           By accessing and using FAST30™, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Use License</h2>
         <p className="text-[#A0A0A0] mb-4 leading-relaxed">
           FAST30™ grants you a personal, non-transferable, non-exclusive license to use the app on your devices in accordance with the terms of this agreement. You may not:
@@ -50,35 +50,35 @@ const TermsOfServiceScreen: React.FC = () => {
         </ul>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>User Accounts</h2>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           When you create an account with us, you must provide information that is accurate, complete, and current at all times. You are responsible for safeguarding the password and for all activities that occur under your account.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Health and Safety</h2>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           FAST30™ provides fitness programs and information. It is not a substitute for professional medical advice. You should consult with a healthcare professional before beginning any fitness program. You assume all risks associated with the use of this app.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Limitation of Liability</h2>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           In no event shall FAST30™ or its suppliers be liable for any damages arising out of the use or inability to use the materials in this app, even if FAST30™ or an authorized representative has been notified of the possibility of such damage.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Modifications</h2>
-        <p className="text-[#A0A0A0] mb-4 leading-relaxed">
+        <p className="text-[#A0A0A0] leading-relaxed">
           FAST30™ may revise these terms of service at any time without notice. By using this app, you agree to be bound by the current version of these terms of service.
         </p>
       </Card>
 
-      <Card className="p-6 mb-6">
+      <Card className="p-5 mb-6">
         <h2 className="text-[#FAFF04] font-bold mb-1 text-lg" style={{ fontFamily: "'Inter', sans-serif" }}>Contact Information</h2>
         <p className="text-[#A0A0A0] leading-relaxed">
           If you have any questions about these Terms of Service, please contact us at hello@fast30apps.com.
