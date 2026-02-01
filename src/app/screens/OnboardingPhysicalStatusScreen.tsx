@@ -354,7 +354,7 @@ const OnboardingPhysicalStatusScreen: React.FC = () => {
                 </div>
               </div>
               
-              <p className="text-[#606060] text-xs mb-6 leading-relaxed">
+              <p className="text-[#808080] text-xs mb-6 leading-relaxed">
                 Note: BMI is a general indicator and may not accurately reflect body composition for athletes, pregnant women, or individuals with high muscle mass. Consult a healthcare professional for personalized health advice.
               </p>
               
