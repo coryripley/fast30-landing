@@ -157,39 +157,116 @@ export async function clearStorage(): Promise<void> {
 }
 
 /**
- * Storage keys used throughout the app
- * Centralizing these prevents typos and makes refactoring easier
+ * Storage Key Architecture for FAST30 Multi-App Ecosystem
+ * 
+ * GLOBAL KEYS: Shared across ALL FAST30 apps (user profile, settings)
+ * - Prefixed with 'fast30_global_'
+ * - Same data regardless of which app (Push-Ups, Sit-Ups, etc.)
+ * 
+ * EXERCISE KEYS: Specific to each exercise type (workout progress, achievements)
+ * - Prefixed with app's storageKeyPrefix (e.g., 'fast30_pushups_')
+ * - Separate data per exercise type
+ * 
+ * APP KEYS: Specific to the current app instance
+ * - For app-specific settings (IAP status, onboarding)
  */
-export const STORAGE_KEYS = {
-  // User Profile
-  USER_NAME: 'userName',
-  USER_AGE: 'userAge',
-  USER_WEIGHT: 'userWeight',
-  USER_HEIGHT: 'userHeight',
-  USER_GENDER: 'userGender',
-  USER_PROFILE_IMAGE: 'userProfileImage',
+
+import { APP_CONFIG } from '../../config/app-config';
+
+// Global prefix for cross-app data
+const GLOBAL_PREFIX = 'fast30_global';
+
+// Get the exercise-specific prefix from app config
+const getExercisePrefix = () => APP_CONFIG.storageKeyPrefix;
+
+// Generate a global storage key (shared across all FAST30 apps)
+export const getGlobalKey = (key: string): string => `${GLOBAL_PREFIX}_${key}`;
+
+// Generate an exercise-specific storage key
+export const getExerciseKey = (key: string): string => `${getExercisePrefix()}_${key}`;
+
+/**
+ * GLOBAL STORAGE KEYS - Shared across ALL FAST30 apps
+ * These persist even if user has multiple FAST30 apps installed
+ */
+export const GLOBAL_KEYS = {
+  // User Profile (shared)
+  USER_NAME: getGlobalKey('userName'),
+  USER_AGE: getGlobalKey('userAge'),
+  USER_WEIGHT: getGlobalKey('userWeight'),
+  USER_HEIGHT: getGlobalKey('userHeight'),
+  USER_GENDER: getGlobalKey('userGender'),
+  USER_PROFILE_IMAGE: getGlobalKey('userProfileImage'),
   
-  // Onboarding
-  ONBOARDING_COMPLETE: 'onboardingComplete',
-  LEGAL_CONSENT_ACCEPTED: 'legalConsentAccepted',
+  // Global Settings (shared)
+  SOUND_ENABLED: getGlobalKey('soundEnabled'),
+  HAPTICS_ENABLED: getGlobalKey('hapticsEnabled'),
   
-  // Health & Fitness
-  HEALTH_GOALS: 'healthGoals',
-  WORKOUT_PROGRESS: 'workoutProgress',
-  COMPLETED_DAYS: 'completedDays',
-  CURRENT_DAY: 'currentDay',
-  START_DATE: 'startDate',
-  
-  // Settings
-  NOTIFICATIONS_ENABLED: 'notificationsEnabled',
-  REMINDER_TIME: 'reminderTime',
-  SOUND_ENABLED: 'soundEnabled',
-  HAPTICS_ENABLED: 'hapticsEnabled',
-  MOTIVATIONAL_MESSAGES: 'motivationalMessages',
+  // Health Goals (shared across exercises)
+  HEALTH_GOALS: getGlobalKey('healthGoals'),
+} as const;
+
+/**
+ * EXERCISE STORAGE KEYS - Specific to each exercise type
+ * Each app (Push-Ups, Sit-Ups, etc.) has its own copy of these
+ */
+export const EXERCISE_KEYS = {
+  // Workout Progress
+  WORKOUT_PROGRESS: getExerciseKey('workoutProgress'),
+  COMPLETED_CYCLES: getExerciseKey('completedCycles'),
   
   // Achievements
-  TOTAL_PUSHUPS: 'totalPushups',
-  STREAK_COUNT: 'streakCount',
-  BEST_STREAK: 'bestStreak',
-  ACHIEVEMENTS_UNLOCKED: 'achievementsUnlocked',
+  TOTAL_REPS: getExerciseKey('totalReps'),
+  STREAK_COUNT: getExerciseKey('streakCount'),
+  BEST_STREAK: getExerciseKey('bestStreak'),
+  ACHIEVEMENTS_UNLOCKED: getExerciseKey('achievementsUnlocked'),
+  
+  // App-specific settings
+  ONBOARDING_COMPLETE: getExerciseKey('onboardingComplete'),
+  LEGAL_CONSENT_ACCEPTED: getExerciseKey('legalConsentAccepted'),
+  NOTIFICATIONS_ENABLED: getExerciseKey('notificationsEnabled'),
+  REMINDER_TIME: getExerciseKey('reminderTime'),
+  MOTIVATIONAL_MESSAGES: getExerciseKey('motivationalMessages'),
+  
+  // IAP Status (per-app purchase)
+  IAP_KEEP_PROGRESS_PURCHASED: getExerciseKey('iapKeepProgressPurchased'),
+  IAP_PURCHASE_DATE: getExerciseKey('iapPurchaseDate'),
+} as const;
+
+/**
+ * Legacy STORAGE_KEYS for backward compatibility
+ * @deprecated Use GLOBAL_KEYS or EXERCISE_KEYS instead
+ */
+export const STORAGE_KEYS = {
+  // User Profile (now global)
+  USER_NAME: GLOBAL_KEYS.USER_NAME,
+  USER_AGE: GLOBAL_KEYS.USER_AGE,
+  USER_WEIGHT: GLOBAL_KEYS.USER_WEIGHT,
+  USER_HEIGHT: GLOBAL_KEYS.USER_HEIGHT,
+  USER_GENDER: GLOBAL_KEYS.USER_GENDER,
+  USER_PROFILE_IMAGE: GLOBAL_KEYS.USER_PROFILE_IMAGE,
+  
+  // Onboarding (now exercise-specific)
+  ONBOARDING_COMPLETE: EXERCISE_KEYS.ONBOARDING_COMPLETE,
+  LEGAL_CONSENT_ACCEPTED: EXERCISE_KEYS.LEGAL_CONSENT_ACCEPTED,
+  
+  // Health & Fitness
+  HEALTH_GOALS: GLOBAL_KEYS.HEALTH_GOALS,
+  WORKOUT_PROGRESS: EXERCISE_KEYS.WORKOUT_PROGRESS,
+  COMPLETED_DAYS: getExerciseKey('completedDays'),
+  CURRENT_DAY: getExerciseKey('currentDay'),
+  START_DATE: getExerciseKey('startDate'),
+  
+  // Settings
+  NOTIFICATIONS_ENABLED: EXERCISE_KEYS.NOTIFICATIONS_ENABLED,
+  REMINDER_TIME: EXERCISE_KEYS.REMINDER_TIME,
+  SOUND_ENABLED: GLOBAL_KEYS.SOUND_ENABLED,
+  HAPTICS_ENABLED: GLOBAL_KEYS.HAPTICS_ENABLED,
+  MOTIVATIONAL_MESSAGES: EXERCISE_KEYS.MOTIVATIONAL_MESSAGES,
+  
+  // Achievements
+  TOTAL_PUSHUPS: EXERCISE_KEYS.TOTAL_REPS,
+  STREAK_COUNT: EXERCISE_KEYS.STREAK_COUNT,
+  BEST_STREAK: EXERCISE_KEYS.BEST_STREAK,
+  ACHIEVEMENTS_UNLOCKED: EXERCISE_KEYS.ACHIEVEMENTS_UNLOCKED,
 } as const;

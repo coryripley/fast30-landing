@@ -1,20 +1,82 @@
 // Application configuration - easily swap exercise types
-export const APP_CONFIG = {
-  exercise: 'pushups', // Can be: pushups, situps, burpees, etc.
-  exerciseType: 'Pushups', // Display name
-  displayName: 'Push-Ups', // Display name for UI text
+// This file is the ONLY file that changes between single-exercise apps
+// The core engine files are shared across all FAST30 apps
+
+export type ExerciseType = 
+  | 'pushups' | 'situps' | 'pullups' | 'squats' | 'burpees' 
+  | 'planks' | 'wallsit' | 'toetouches' | 'jumpingrope' 
+  | 'flexibility' | 'steps' | 'meditation';
+
+export type AppType = 'single' | 'multi';
+
+export interface AppConfig {
+  // App Identity
+  appId: string;
+  appSlug: string;
+  appType: AppType;
+  appPrice: number;
+  iapPrice: number;
+  
+  // Exercise Configuration
+  exercise: ExerciseType;
+  exerciseType: string;
+  displayName: string;
+  totalDays: number;
+  totalReps: number;
+  name: string;
+  
+  // For multi-exercise apps, list all included exercises
+  includedExercises?: ExerciseType[];
+  
+  // Storage
+  storageKeyPrefix: string;
+  
+  // Features
+  enableKeepProgressAccess: boolean;
+  enableDemoOverride: boolean;
+  demoDayOverride: number;
+  
+  // Theme
+  theme: {
+    primary: string;
+    background: string;
+    card: string;
+    cardSecondary: string;
+    text: string;
+    textSecondary: string;
+    border: string;
+  };
+}
+
+export const APP_CONFIG: AppConfig = {
+  // App Identity
+  appId: 'com.fast30apps.pushups',
+  appSlug: 'pushups',
+  appType: 'single',
+  appPrice: 4.99,
+  iapPrice: 2.99,
+  
+  // Exercise Configuration
+  exercise: 'pushups',
+  exerciseType: 'Pushups',
+  displayName: 'Push-Ups',
   totalDays: 30,
   totalReps: 100,
   name: '100 Pushups in 30 Days',
-  appSlug: 'pushups', // Used for namespacing storage keys
-  storageKeyPrefix: 'fast30_pushups', // Prefix for storage keys to prevent conflicts
-  enableKeepProgressAccess: false, // Enable/disable Keep Progress Access feature
-  enableDemoOverride: false, // PRODUCTION: Set to false before deployment
-  demoDayOverride: 21, // Only used when enableDemoOverride is true
+  
+  // Storage - prefix for all exercise-specific data
+  storageKeyPrefix: 'fast30_pushups',
+  
+  // Features
+  enableKeepProgressAccess: false,
+  enableDemoOverride: false,
+  demoDayOverride: 21,
+  
+  // Theme (shared across all FAST30 apps)
   theme: {
-    primary: '#FAFF04', // Bright yellow
-    background: '#0A0A0A', // Near black
-    card: '#1A1A1A', // Dark gray
+    primary: '#FAFF04',
+    background: '#0A0A0A',
+    card: '#1A1A1A',
     cardSecondary: '#141414',
     text: '#FFFFFF',
     textSecondary: '#A0A0A0',

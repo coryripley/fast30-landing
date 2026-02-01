@@ -5,9 +5,11 @@ export interface WorkoutProgress {
 }
 
 import { getWorkoutForDay } from '../data/workoutPrograms';
-import { APP_CONFIG } from '@/config/app-config';
+import { APP_CONFIG } from '../../config/app-config';
+import { EXERCISE_KEYS } from './storage';
 
-const STORAGE_KEY = 'workoutProgress';
+// Use namespaced storage key from the centralized storage system
+const getStorageKey = () => EXERCISE_KEYS.WORKOUT_PROGRESS;
 
 // Helper: Get current day from completedDays
 export const getCurrentDay = (progress: WorkoutProgress, totalDays: number = 30): number => {
@@ -26,68 +28,83 @@ export const getCurrentDay = (progress: WorkoutProgress, totalDays: number = 30)
   return totalDays;
 };
 
+// Create a fresh start for new users
+const createFreshProgress = (): WorkoutProgress => {
+  return {
+    difficultyLevel: 'entry',
+    completedDays: [],
+    startDate: new Date().toISOString().split('T')[0]
+  };
+};
+
+// Create demo progress for testing (only used when demo mode is enabled)
+const createDemoProgress = (): WorkoutProgress => {
+  const demoDay = APP_CONFIG.demoDayOverride || 21;
+  const completedDays = Array.from({ length: demoDay - 1 }, (_, i) => i + 1);
+  
+  // Calculate start date based on demo day
+  const startDate = new Date();
+  startDate.setDate(startDate.getDate() - (demoDay - 1));
+  
+  return {
+    difficultyLevel: 'intermediate',
+    completedDays,
+    startDate: startDate.toISOString().split('T')[0]
+  };
+};
+
 export const initializeWorkoutProgress = (): WorkoutProgress => {
-  const saved = localStorage.getItem(STORAGE_KEY);
+  const storageKey = getStorageKey();
+  const saved = localStorage.getItem(storageKey);
+  
   if (saved) {
     return JSON.parse(saved);
   }
   
-  // Initialize with day 21 for evaluation (days 1-20 completed)
-  const progress: WorkoutProgress = {
-    difficultyLevel: 'intermediate',
-    completedDays: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
-    startDate: '2026-01-06' // Day 1 was 20 days ago (today is Jan 26, 2026, so we're on day 21)
-  };
+  // For demo mode, create demo progress; otherwise fresh start
+  const progress = APP_CONFIG.enableDemoOverride 
+    ? createDemoProgress() 
+    : createFreshProgress();
   
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  localStorage.setItem(storageKey, JSON.stringify(progress));
   return progress;
 };
 
 export const getWorkoutProgress = (): WorkoutProgress => {
-  const saved = localStorage.getItem(STORAGE_KEY);
+  const storageKey = getStorageKey();
+  const saved = localStorage.getItem(storageKey);
+  
   if (saved) {
     const parsed = JSON.parse(saved);
-    
-    // Force update to day 21 for evaluation if not already set correctly
-    // Check if we need to reset to evaluation state (day 21)
-    const shouldResetToEvaluation = parsed.completedDays.length !== 20 || 
-                                     parsed.difficultyLevel !== 'intermediate';
-    
-    if (shouldResetToEvaluation) {
-      const evaluationProgress: WorkoutProgress = {
-        difficultyLevel: 'intermediate',
-        completedDays: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
-        startDate: '2026-01-06' // Day 1 was 20 days ago (today is Jan 26, 2026, so we're on day 21)
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(evaluationProgress));
-      return evaluationProgress;
-    }
     
     // Migration: Remove old currentDay field if it exists
     if ('currentDay' in parsed) {
       delete parsed.currentDay;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+      localStorage.setItem(storageKey, JSON.stringify(parsed));
     }
     return parsed;
   }
+  
   return initializeWorkoutProgress();
 };
 
 export const updateWorkoutProgress = (progress: Partial<WorkoutProgress>) => {
+  const storageKey = getStorageKey();
   const current = getWorkoutProgress();
   const updated = { ...current, ...progress };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  localStorage.setItem(storageKey, JSON.stringify(updated));
   return updated;
 };
 
 export const completeWorkout = (day: number) => {
+  const storageKey = getStorageKey();
   const progress = getWorkoutProgress();
   if (!progress.completedDays.includes(day)) {
     progress.completedDays.push(day);
     progress.completedDays.sort((a, b) => a - b);
   }
   
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  localStorage.setItem(storageKey, JSON.stringify(progress));
   return progress;
 };
 

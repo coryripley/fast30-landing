@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { ChevronLeft, Calendar, Menu, BookOpen } from 'lucide-react';
 import Card from '../components/Card';
 import { APP_CONFIG } from '../../config/app-config';
+import { GLOBAL_KEYS, EXERCISE_KEYS } from '../utils/storage';
 import HamburgerMenu from '../components/HamburgerMenu';
 
 interface CompletedCycle {
@@ -21,15 +22,10 @@ const JournalScreen: React.FC = () => {
   const navigate = useNavigate();
   const [completedCycles, setCompletedCycles] = useState<CompletedCycle[]>([]);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [userName, setUserName] = useState(localStorage.getItem('userName') || 'Shannon');
+  const [userName, setUserName] = useState(localStorage.getItem(GLOBAL_KEYS.USER_NAME) || 'Shannon');
   
-  // Get the namespaced storage key for completed cycles
-  const getStorageKey = () => {
-    const prefix = APP_CONFIG.storageKeyPrefix || 
-                   APP_CONFIG.appSlug?.replace(/[^a-z0-9]/gi, '_') || 
-                   APP_CONFIG.displayName.replace(/[^a-z0-9]/gi, '_').toLowerCase();
-    return `${prefix}_completedCycles`;
-  };
+  // Use centralized storage key for completed cycles
+  const getStorageKey = () => EXERCISE_KEYS.COMPLETED_CYCLES;
   
   useEffect(() => {
     loadCompletedCycles();
@@ -38,7 +34,7 @@ const JournalScreen: React.FC = () => {
   // Update userName when component mounts or becomes visible
   useEffect(() => {
     const updateUserName = () => {
-      const savedName = localStorage.getItem('userName');
+      const savedName = localStorage.getItem(GLOBAL_KEYS.USER_NAME);
       if (savedName) {
         setUserName(savedName);
       }
