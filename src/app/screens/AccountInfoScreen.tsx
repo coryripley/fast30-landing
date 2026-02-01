@@ -100,8 +100,8 @@ const AccountInfoScreen: React.FC = () => {
             <select
               value={formData.gender}
               onChange={(e) => setFormData({...formData, gender: e.target.value})}
-              className="w-full px-4 py-4 pl-12 bg-[#1A1A1A] border border-[#2A2A2A] rounded-lg text-white placeholder:text-[#606060] focus:outline-none focus:border-[#FAFF04] transition-colors appearance-none"
-              style={{ color: formData.gender ? 'white' : '#606060' }}
+              className="w-full px-4 py-4 pl-12 bg-[#1A1A1A] border border-[#2A2A2A] rounded-lg text-white placeholder:text-[#808080] focus:outline-none focus:border-[#FAFF04] transition-colors appearance-none"
+              style={{ color: formData.gender ? 'white' : '#808080' }}
             >
               <option value="" disabled>Gender</option>
               <option value="male">Male</option>
@@ -151,7 +151,7 @@ const AccountInfoScreen: React.FC = () => {
               placeholder="Password"
               value={formData.password}
               onChange={(e) => setFormData({...formData, password: e.target.value})}
-              className="w-full px-4 py-4 pl-12 pr-12 bg-[#1A1A1A] border border-[#2A2A2A] rounded-lg text-white placeholder:text-[#606060] focus:outline-none focus:border-[#FAFF04] transition-colors"
+              className="w-full px-4 py-4 pl-12 pr-12 bg-[#1A1A1A] border border-[#2A2A2A] rounded-lg text-white placeholder:text-[#808080] focus:outline-none focus:border-[#FAFF04] transition-colors"
             />
             <button 
               onClick={() => setShowPassword(!showPassword)}

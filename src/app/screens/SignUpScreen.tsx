@@ -60,7 +60,7 @@ const SignUpScreen: React.FC = () => {
         
         <form onSubmit={handleSignUp} className="space-y-4">
           <div className="relative">
-            <div className="text-xs text-[#666666] absolute -top-6 left-4">All Information Required</div>
+            <div className="text-xs text-[#808080] absolute -top-6 left-4">All Information Required</div>
             <Input
               type="text"
               placeholder="First name"
