@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { Menu, Camera, ChevronRight, Calendar, Play, CheckCircle, Lightbulb, Gem } from 'lucide-react';
+import { Menu, Camera, ChevronLeft, Calendar, Play, CheckCircle, Lightbulb, Gem } from 'lucide-react';
 import Card from '../components/Card';
 import HamburgerMenu from '../components/HamburgerMenu';
 import { initializeWorkoutProgress, getWorkoutProgress, getCurrentDay } from '../utils/workoutProgress';
@@ -190,7 +190,7 @@ const WorkoutScreen: React.FC = () => {
           onClick={() => navigate('/')}
           className="flex items-center gap-2 text-[#A0A0A0] text-sm"
         >
-          <ChevronRight className="w-4 h-4" />
+          <ChevronLeft className="w-4 h-4" />
           Back
         </button>
         
