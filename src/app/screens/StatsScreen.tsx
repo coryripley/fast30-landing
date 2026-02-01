@@ -123,7 +123,7 @@ const StatsScreen: React.FC = () => {
             className={`flex-1 px-6 py-1.5 rounded-full transition-all text-sm leading-tight ${
               selectedLevel === level.id
                 ? 'bg-[#FAFF04] text-black font-medium'
-                : 'bg-transparent text-[#4A4A4A]'
+                : 'bg-transparent text-[#6A6A6A]'
             }`}
           >
             {level.label}
