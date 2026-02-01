@@ -123,7 +123,7 @@ const OnboardingHealthGoalsScreen: React.FC = () => {
         <div className="flex items-center justify-between mb-8">
           <button 
             onClick={handleSkip}
-            className="flex items-center gap-2 text-[#A0A0A0] hover:text-white text-sm transition-colors"
+            className="flex items-center gap-2 text-[#A0A0A0] text-sm"
           >
             <ChevronLeft className="w-4 h-4" />
             Back
@@ -180,7 +180,7 @@ const OnboardingHealthGoalsScreen: React.FC = () => {
         <div className="text-center">
           <button
             onClick={handleSkip}
-            className="text-[#A0A0A0] text-sm hover:text-white transition-colors"
+            className="text-[#A0A0A0] text-sm"
           >
             Skip for now
           </button>

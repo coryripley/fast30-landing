@@ -537,7 +537,7 @@ const PhysicalStatusScreen: React.FC = () => {
           </Button>
           <button
             onClick={handleCancel}
-            className="w-full py-4 text-[#A0A0A0] text-sm hover:text-white transition-colors"
+            className="w-full py-4 text-[#A0A0A0] text-sm"
           >
             Cancel
           </button>

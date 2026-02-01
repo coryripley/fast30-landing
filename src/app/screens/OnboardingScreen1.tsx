@@ -20,7 +20,7 @@ const OnboardingScreen1: React.FC = () => {
       <div className="flex justify-end mb-8">
         <button 
           onClick={handleSkip}
-          className="text-[#A0A0A0] text-sm hover:text-white transition-colors"
+          className="text-[#A0A0A0] text-sm"
         >
           Skip
         </button>

@@ -25,14 +25,14 @@ const OnboardingScreen2: React.FC = () => {
       <div className="flex items-center justify-between mb-8">
         <button 
           onClick={handleBack}
-          className="text-[#A0A0A0] text-sm hover:text-white transition-colors flex items-center gap-2"
+          className="text-[#A0A0A0] text-sm flex items-center gap-2"
         >
           <ChevronLeft className="w-4 h-4" />
           Back
         </button>
         <button 
           onClick={handleSkip}
-          className="text-[#A0A0A0] text-sm hover:text-white transition-colors"
+          className="text-[#A0A0A0] text-sm"
         >
           Skip
         </button>

@@ -158,7 +158,7 @@ const UpdateProfileImageScreen: React.FC = () => {
       {selectedImage && (
         <button
           onClick={handleRemovePhoto}
-          className="w-full mt-4 text-[#A0A0A0] text-sm hover:text-white transition-colors"
+          className="w-full mt-4 text-[#A0A0A0] text-sm"
         >
           Reset to default
         </button>
