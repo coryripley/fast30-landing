@@ -159,7 +159,7 @@ const OnboardingHealthGoalsScreen: React.FC = () => {
         </div>
 
         {/* Notification Text */}
-        <p className="text-[#606060] text-xs text-center mb-6">
+        <p className="text-[#808080] text-xs text-center mb-6">
           Notification and reminders must be set and on.
         </p>
 
