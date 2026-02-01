@@ -13,11 +13,10 @@ import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   // Your app's unique identifier (reverse domain notation)
-  // IMPORTANT: Change this before building!
-  appId: 'com.yourcompany.fast30',
+  appId: 'com.fast30apps.pushups',
   
   // Display name of your app
-  appName: 'FAST30',
+  appName: 'FAST30 Push-Ups',
   
   // Directory where your built web assets live (after npm run build)
   webDir: 'dist',
