@@ -45,6 +45,26 @@ const HelpSupportScreen: React.FC = () => {
     }
   };
 
+  const renderTextWithEmailLinks = (text: string) => {
+    const emailRegex = /(hello@fast30apps\.com)/g;
+    const parts = text.split(emailRegex);
+    
+    return parts.map((part, index) => {
+      if (part === 'hello@fast30apps.com') {
+        return (
+          <a 
+            key={index}
+            href="mailto:hello@fast30apps.com"
+            className="text-[#FAFF04] hover:underline"
+          >
+            {part}
+          </a>
+        );
+      }
+      return part;
+    });
+  };
+
   return (
     <div className="min-h-screen bg-black px-5 pt-12 pb-24">
       {/* Header */}
@@ -91,7 +111,7 @@ const HelpSupportScreen: React.FC = () => {
               {isExpanded && (
                 <div className="mt-2 px-5 py-4 bg-[#2A2A2A] rounded-xl">
                   <p className="text-[#A0A0A0] leading-relaxed">
-                    {item.answer}
+                    {renderTextWithEmailLinks(item.answer)}
                   </p>
                 </div>
               )}
